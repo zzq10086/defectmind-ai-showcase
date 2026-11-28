@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#27384A">
+  <meta name="theme-color" content="#F6F8FC">
   <meta name="description" content="DefectMind AI 工业表面缺陷质检平台：浏览器本地推理，支持风险结论、复核处置、质检报告与模型实验追溯。">
   <title>DefectMind AI · 质检平台</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="stylesheet" href="../assets/design-tokens.css">
   <link rel="stylesheet" href="../assets/editorial-design.css">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="blue-bento.css?v=2">
 </head>
-<body>
+<body class="blue-bento">
   <a class="skip-link" href="#main">跳到主要内容</a>
   <svg class="svg-sprite" aria-hidden="true">
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
@@ -34,13 +35,13 @@
   </svg>
 
   <div class="app-shell">
-    <aside class="sidebar">
+    <header class="site-nav" aria-label="平台导航">
       <a class="brand" href="../" aria-label="返回 DefectMind AI 项目主页">
         <span class="brand-mark">DM</span>
-        <span class="brand-text"><strong>DefectMind</strong><small>Industrial inspection</small></span>
+        <span class="brand-text"><strong>DefectMind</strong><small>工业表面质检</small></span>
       </a>
 
-      <nav class="side-nav" aria-label="平台导航">
+      <nav class="side-nav" aria-label="平台页面">
         <button class="nav-item active" data-view="workbench">
           <svg aria-hidden="true"><use href="#i-search"/></svg><span>质检工作台</span><kbd>1</kbd>
         </button>
@@ -55,48 +56,29 @@
         </button>
       </nav>
 
-      <div class="side-section">
-        <div class="side-label">运行状态</div>
-        <div class="runtime-card">
-          <div class="runtime-row">
-            <i class="status-dot" id="modelDot"></i>
-            <span id="modelState">模型加载中</span>
+      <div class="nav-side">
+        <div class="nav-runtime" title="浏览器本地推理，图片不经过服务器">
+          <div class="runtime-card">
+            <div class="runtime-row">
+              <i class="status-dot" id="modelDot"></i>
+              <span id="modelState">模型加载中</span>
+            </div>
+            <div class="runtime-meta" id="modelMeta">YOLO26n · ONNX · 320px</div>
+            <div class="progress-track" aria-hidden="true"><i id="modelProgress"></i></div>
           </div>
-          <div class="runtime-meta" id="modelMeta">YOLO26n · ONNX · 320px</div>
-          <div class="progress-track"><i id="modelProgress"></i></div>
         </div>
-        <div class="runtime-card compact">
-          <div class="runtime-row"><i class="status-dot green"></i><span>浏览器本地推理</span></div>
-          <div class="runtime-meta">图片不经过任何服务器</div>
-        </div>
+        <a class="nav-home" href="../">项目主页</a>
       </div>
-
-      <div class="side-section side-notes">
-        <div class="side-label">适用范围</div>
-        <p>仅适用于 NEU-DET 六类热轧钢材表面缺陷；生锈、纸张等非本域图像不适用。</p>
-        <p><strong>未检出 ≠ 合格。</strong>风险结论为辅助判定，须由人工终判。</p>
-      </div>
-
-      <div class="side-footer">
-        <span>v2.4 · NEU-DET</span>
-        <a href="../">项目主页 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </aside>
+      <span class="sr-only" id="pageName">质检工作台</span>
+    </header>
 
     <main class="main" id="main">
-      <header class="topbar">
-        <div class="breadcrumb"><span>DefectMind AI</span><b>/</b><strong id="pageName">质检工作台</strong></div>
-        <div class="top-actions">
-          <span class="top-chip"><svg aria-hidden="true"><use href="#i-shield"/></svg>隐私模式</span>
-          <a class="top-link" href="../">返回项目主页</a>
-        </div>
-      </header>
 
       <div class="content">
         <section class="view active" id="view-workbench">
           <div class="page-head workbench-head">
             <div>
-              <div class="kicker"><i></i>INSPECTION WORKBENCH</div>
+              <div class="kicker"><i></i>01 / 本地质检</div>
               <h1>质检工作台</h1>
               <p>上传钢材表面图像，在浏览器内完成缺陷定位、风险判定、复核处置与结果留存。仅适用于 NEU-DET 六类缺陷，未检出不等于合格。</p>
             </div>
@@ -111,11 +93,11 @@
             <aside class="control-column">
               <section class="panel control-panel">
                 <div class="panel-head">
-                  <div><span class="panel-kicker">INPUT</span><h2>输入图像</h2></div>
+                  <div><span class="panel-kicker">图像输入</span><h2>上传待检图片</h2></div>
                   <span class="panel-meta">JPG / PNG</span>
                 </div>
                 <label class="dropzone dropzone-compact" id="dropzone">
-                  <input type="file" id="fileInput" accept="image/*" hidden>
+                  <input class="sr-only" type="file" id="fileInput" accept="image/*" aria-label="选择待检图片">
                   <span class="drop-icon" aria-hidden="true"><svg><use href="#i-upload"/></svg></span>
                   <strong>拖入图像，或点击选择</strong>
                   <small>建议 200×200 以上的钢材表面图片</small>
@@ -169,7 +151,7 @@
             <div class="result-column">
               <section class="panel viewer-panel">
                 <div class="panel-head viewer-head">
-                  <div><span class="panel-kicker">INSPECTION VERDICT</span><h2>本次质检结论</h2></div>
+                  <div><span class="panel-kicker">质检结论</span><h2>本次风险与处置</h2></div>
                   <div class="viewer-meta">
                     <span id="imageMeta">等待输入</span>
                     <span class="timing" id="timingBadge">—</span>
@@ -256,7 +238,7 @@
               <div class="detail-layout">
                 <section class="panel detection-panel">
                   <div class="panel-head">
-                    <div><span class="panel-kicker">DETECTIONS</span><h2>检测明细</h2></div>
+                    <div><span class="panel-kicker">检测明细</span><h2>目标与置信度</h2></div>
                     <button class="icon-button" id="exportJson" title="导出 JSON" disabled>
                       <svg aria-hidden="true"><use href="#i-download"/></svg>
                     </button>
@@ -279,13 +261,19 @@
 
                 <section class="panel distribution-panel">
                   <div class="panel-head">
-                    <div><span class="panel-kicker">DISTRIBUTION</span><h2>类别分布</h2></div>
+                    <div><span class="panel-kicker">类别分布</span><h2>缺陷构成</h2></div>
                   </div>
                   <div id="classDistribution" class="class-distribution">
                     <div class="empty-mini">检测后显示各类别数量</div>
                   </div>
                 </section>
               </div>
+
+              <section class="scope-strip" aria-label="使用范围与边界">
+                <svg aria-hidden="true"><use href="#i-shield"/></svg>
+                <p><strong>适用于 NEU-DET 六类热轧钢材表面缺陷。</strong>生锈、纸张等非本域图像不适用；风险结论是辅助判定，须由人工终判。<strong>未检出不等于合格。</strong></p>
+                <span class="scope-tag">浏览器本地推理</span>
+              </section>
             </div>
           </div>
         </section>
@@ -293,7 +281,7 @@
         <section class="view" id="view-history">
           <div class="page-head">
             <div>
-              <div class="kicker"><i></i>LOCAL RECORDS</div>
+              <div class="kicker"><i></i>02 / 本地记录</div>
               <h1>质检记录</h1>
               <p>记录保存在当前浏览器的 IndexedDB 中。可回看检测框、风险结论与复核处置状态，也可导出 CSV。</p>
             </div>
@@ -335,7 +323,7 @@
         <section class="view" id="view-reports">
           <div class="page-head">
             <div>
-              <div class="kicker"><i></i>QUALITY REPORTS</div>
+              <div class="kicker"><i></i>03 / 归档报告</div>
               <h1>质检报告</h1>
               <p>把质检结论、判定依据与复核处置整理为可归档、可打印的辅助报告。报告是生成时快照，生成后不随记录自动变化。</p>
             </div>
@@ -351,7 +339,7 @@
           <div class="report-layout">
             <section class="panel report-builder">
               <div class="panel-head">
-                <div><span class="panel-kicker">NEW REPORT</span><h2>新建报告</h2></div>
+                <div><span class="panel-kicker">生成快照</span><h2>新建报告</h2></div>
                 <span class="panel-meta">浏览器本地生成</span>
               </div>
               <div class="report-builder-body">
@@ -403,7 +391,7 @@
 
             <section class="panel report-archive">
               <div class="panel-head">
-                <div><span class="panel-kicker">ARCHIVE</span><h2>报告归档</h2></div>
+                <div><span class="panel-kicker">报告归档</span><h2>已生成的快照</h2></div>
                 <span class="panel-meta" id="reportCount">0 份</span>
               </div>
               <div class="report-list" id="reportList"></div>
@@ -420,7 +408,7 @@
         <section class="view" id="view-compare">
           <div class="page-head">
             <div>
-              <div class="kicker"><i></i>AUDITABLE EXPERIMENTS</div>
+              <div class="kicker"><i></i>04 / 模型实验</div>
               <h1>模型实验</h1>
               <p>A/B/C/D 四组对照，12 次评估。数字直接来自冻结的 CSV，不在前端重算或美化。</p>
             </div>
@@ -435,7 +423,7 @@
           <div class="compare-grid">
             <section class="panel chart-panel wide">
               <div class="panel-head">
-                <div><span class="panel-kicker">TEST SET</span><h2>mAP50 / mAP50-95</h2></div>
+                <div><span class="panel-kicker">测试集指标</span><h2>mAP50 / mAP50-95</h2></div>
                 <span class="panel-meta" id="chartMeta">conf 0.001 · iou 0.7</span>
               </div>
               <div class="bar-chart" id="mapChart"></div>
@@ -443,7 +431,7 @@
             </section>
 
             <aside class="panel conclusion-panel">
-              <div class="conclusion-label">CORE FINDING</div>
+              <div class="conclusion-label">核心结论</div>
               <h2>扩散增强未带来<br>可测的性能增益。</h2>
               <p>研究重点“龟裂”的 AP50-95 上，D 组为 <b>0.1022</b>，与 B 组 <b>0.1027</b> 基本持平，并低于 C 组 <b>0.1096</b>。扩散增强没有超过程序化增强。</p>
               <div class="correction-note">
@@ -455,7 +443,7 @@
 
           <section class="panel matrix-panel">
             <div class="panel-head">
-              <div><span class="panel-kicker">MATRIX</span><h2>四组总表</h2></div>
+              <div><span class="panel-kicker">四组总表</span><h2>同口径评估</h2></div>
               <span class="panel-meta">test · 180 张 / 434 框</span>
             </div>
             <div class="table-wrap">
@@ -476,7 +464,7 @@
           <div class="compare-bottom">
             <section class="panel class-panel">
               <div class="panel-head">
-                <div><span class="panel-kicker">PER CLASS</span><h2>六类 AP50-95</h2></div>
+                <div><span class="panel-kicker">分类别指标</span><h2>六类 AP50-95</h2></div>
                 <span class="panel-meta">test · conf 0.001</span>
               </div>
               <div class="class-chart" id="classChart"></div>
@@ -484,7 +472,7 @@
 
             <section class="panel limits-panel">
               <div class="panel-head">
-                <div><span class="panel-kicker">LIMITS</span><h2>必须说清楚的边界</h2></div>
+                <div><span class="panel-kicker">研究边界</span><h2>必须说清楚</h2></div>
               </div>
               <ol class="limits-list">
                 <li><b>单 seed、无重复训练</b><span>没有多 seed 与显著性检验，结论只具方向性。</span></li>
@@ -502,7 +490,7 @@
   <div class="boot-overlay" id="bootOverlay">
     <div class="boot-card">
       <div class="boot-logo">DM</div>
-      <div class="boot-kicker">INDUSTRIAL VISION RUNTIME</div>
+      <div class="boot-kicker">本地推理运行时</div>
       <h2>正在装载本地质检模型</h2>
       <p id="bootText">首次访问需下载约 22 MB 推理资源（模型 11 MB + 引擎 11 MB），之后会缓存到浏览器。</p>
       <div class="boot-progress"><i id="bootProgress"></i></div>

@@ -8458,3 +8458,13 @@ h1, .workbench-head h1 { font-family: var(--font) !important; font-size: var(--d
     break-inside: avoid;
   }
 }
+
+/* Calm motion: keep functional feedback, remove decorative entry motion. */
+.view.active {
+  animation: none !important;
+}
+
+.bar-fill {
+  animation: none !important;
+  transition: none !important;
+}
